@@ -1,4 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="@cricmatchstream">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@latest/dist/controls.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/shaka-player@latest/dist/shaka-player.ui.js" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:Arial,sans-serif;}
+.video-container{position:relative;width:100%;height:100%;background:#000;}
+#player-wrap{position:absolute;inset:0;}
+#video{display:block;width:100%;height:100%;object-fit:contain;background:#000;}
+.shaka-spinner-container,.shaka-buffering-spinner,.shaka-spinner{display:none!important;}
+#credit{position:fixed;top:14px;right:16px;z-index:10;color:rgba(255,255,255,.85);background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;pointer-events:none;user-select:none;}
+#status{position:fixed;left:14px;bottom:58px;z-index:20;color:#fff;background:rgba(15,15,15,.88);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;pointer-events:none;}
+#status:empty{display:none;}
+</style>
+</head>
+<body>
+
+<div class="video-container">
+  <div id="player-wrap" data-shaka-player-container>
+    <video id="video" autoplay playsinline preload="auto" data-shaka-player></video>
+  </div>
+</div>
+
+<div id="credit">@cricmatchstream</div>
+<div id="status"></div>
+
 <script>
-<!-- code by https://www.html-code-generator.com -->
-document.write(unescape('%3C%21DOCTYPE%20html%3E%0A%3Chtml%20lang%3D%22en%22%3E%0A%3Chead%3E%0A%3Cmeta%20charset%3D%22UTF-8%22%3E%0A%3Cmeta%20name%3D%22viewport%22%20content%3D%22width%3Ddevice-width%2C%20initial-scale%3D1.0%22%3E%0A%3Cmeta%20name%3D%22referrer%22%20content%3D%22no-referrer%22%3E%0A%3Cmeta%20name%3D%22author%22%20content%3D%22@cricmatchstream%22%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22https%3A//cdn.jsdelivr.net/npm/shaka-player@latest/dist/controls.css%22%20crossorigin%3D%22anonymous%22%3E%0A%3Cscript%20src%3D%22https%3A//cdn.jsdelivr.net/npm/shaka-player@latest/dist/shaka-player.ui.js%22%20crossorigin%3D%22anonymous%22%3E%3C/script%3E%0A%3Cstyle%3E%0A*%7Bmargin%3A0%3Bpadding%3A0%3Bbox-sizing%3Aborder-box%3B%7D%0Ahtml%2Cbody%7Bwidth%3A100%25%3Bheight%3A100%25%3Bbackground%3A%23000%3Boverflow%3Ahidden%3Bfont-family%3AArial%2Csans-serif%3B%7D%0A.video-container%7Bposition%3Arelative%3Bwidth%3A100%25%3Bheight%3A100%25%3Bbackground%3A%23000%3B%7D%0A%23player-wrap%7Bposition%3Aabsolute%3Binset%3A0%3B%7D%0A%23video%7Bdisplay%3Ablock%3Bwidth%3A100%25%3Bheight%3A100%25%3Bobject-fit%3Acontain%3Bbackground%3A%23000%3B%7D%0A.shaka-spinner-container%2C.shaka-buffering-spinner%2C.shaka-spinner%7Bdisplay%3Anone%21important%3B%7D%0A%23credit%7Bposition%3Afixed%3Btop%3A14px%3Bright%3A16px%3Bz-index%3A10%3Bcolor%3Argba%28255%2C255%2C255%2C.85%29%3Bbackground%3Argba%280%2C0%2C0%2C.5%29%3Bborder%3A1px%20solid%20rgba%28255%2C255%2C255%2C.18%29%3Bborder-radius%3A6px%3Bpadding%3A5px%2010px%3Bfont-size%3A12px%3Bfont-weight%3A600%3Bpointer-events%3Anone%3Buser-select%3Anone%3B%7D%0A%23status%7Bposition%3Afixed%3Bleft%3A14px%3Bbottom%3A58px%3Bz-index%3A20%3Bcolor%3A%23fff%3Bbackground%3Argba%2815%2C15%2C15%2C.88%29%3Bborder%3A1px%20solid%20rgba%28255%2C255%2C255%2C.25%29%3Bborder-radius%3A8px%3Bpadding%3A8px%2014px%3Bfont-size%3A13px%3Bcursor%3Apointer%3Bpointer-events%3Anone%3B%7D%0A%23status%3Aempty%7Bdisplay%3Anone%3B%7D%0A%3C/style%3E%0A%3C/head%3E%0A%3Cbody%3E%0A%0A%3Cdiv%20class%3D%22video-container%22%3E%0A%20%20%3Cdiv%20id%3D%22player-wrap%22%20data-shaka-player-container%3E%0A%20%20%20%20%3Cvideo%20id%3D%22video%22%20autoplay%20playsinline%20preload%3D%22auto%22%20data-shaka-player%3E%3C/video%3E%0A%20%20%3C/div%3E%0A%3C/div%3E%0A%0A%3Cdiv%20id%3D%22credit%22%3E@cricmatchstream%3C/div%3E%0A%3Cdiv%20id%3D%22status%22%3E%3C/div%3E%0A%0A%3Cscript%3E%0Aconst%20STREAM_URL%20%3D%20%22https%3A//liveakdai-p.slivcdn.com/hls/live/2119921/cricodi_2611/HIN/master.m3u8%3Fhdnea%3Dexp%3D1795723373%7Eacl%3D/*%7Eid%3D36902358219482295013181823025778%7Ehmac%3Dd91de0c30ca79c10d9791b801448ff51564e2de737295222a53736a58e26f915%22%3B%0A%0Aconst%20video%20%3D%20document.getElementById%28%22video%22%29%3B%0Aconst%20statusEl%20%3D%20document.getElementById%28%22status%22%29%3B%0A%0Alet%20player%20%3D%20null%3B%0Alet%20usingNative%20%3D%20false%3B%0Alet%20fallbackDone%20%3D%20false%3B%0Alet%20reconnecting%20%3D%20false%3B%0Alet%20reconnectAttempts%20%3D%200%3B%0Alet%20nativeRetryUsed%20%3D%20false%3B%0Alet%20resumePosition%20%3D%20null%3B%0Alet%20lastPosition%20%3D%200%3B%0Alet%20initStarted%20%3D%20false%3B%0A%0Afunction%20showStatus%28message%2C%20clickable%20%3D%20false%29%20%7B%0A%20%20statusEl.textContent%20%3D%20message%3B%0A%20%20statusEl.style.pointerEvents%20%3D%20clickable%20%3F%20%22auto%22%20%3A%20%22none%22%3B%0A%7D%0A%0Afunction%20currentPosition%28%29%20%7B%0A%20%20const%20value%20%3D%20Number%28video.currentTime%29%3B%0A%20%20return%20Number.isFinite%28value%29%20%26%26%20value%20%3E%3D%200%20%3F%20value%20%3A%20null%3B%0A%7D%0A%0Afunction%20positionForReload%28%29%20%7B%0A%20%20if%20%28resumePosition%20%21%3D%3D%20null%29%20return%20resumePosition%3B%0A%20%20if%20%28lastPosition%20%3E%200%29%20return%20lastPosition%3B%0A%20%20const%20current%20%3D%20currentPosition%28%29%3B%0A%20%20return%20current%20%21%3D%3D%20null%20%26%26%20current%20%3E%200%20%3F%20current%20%3A%20null%3B%0A%7D%0A%0Avideo.addEventListener%28%22timeupdate%22%2C%20%28%29%20%3D%3E%20%7B%0A%20%20if%20%28%21video.paused%29%20%7B%0A%20%20%20%20const%20value%20%3D%20currentPosition%28%29%3B%0A%20%20%20%20if%20%28value%20%21%3D%3D%20null%29%20lastPosition%20%3D%20value%3B%0A%20%20%7D%0A%7D%29%3B%0A%0Avideo.addEventListener%28%22pause%22%2C%20%28%29%20%3D%3E%20%7B%0A%20%20if%20%28%21video.ended%29%20%7B%0A%20%20%20%20const%20value%20%3D%20currentPosition%28%29%3B%0A%20%20%20%20if%20%28value%20%21%3D%3D%20null%20%26%26%20value%20%3E%200%29%20%7B%0A%20%20%20%20%20%20resumePosition%20%3D%20value%3B%0A%20%20%20%20%20%20lastPosition%20%3D%20value%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D%29%3B%0A%0Avideo.addEventListener%28%22seeked%22%2C%20%28%29%20%3D%3E%20%7B%0A%20%20const%20value%20%3D%20currentPosition%28%29%3B%0A%20%20if%20%28value%20%21%3D%3D%20null%29%20%7B%0A%20%20%20%20lastPosition%20%3D%20value%3B%0A%20%20%20%20if%20%28video.paused%29%20resumePosition%20%3D%20value%3B%0A%20%20%7D%0A%7D%29%3B%0A%0Afunction%20getSeekRange%28%29%20%7B%0A%20%20if%20%28%21usingNative%20%26%26%20player%29%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20const%20range%20%3D%20player.seekRange%28%29%3B%0A%20%20%20%20%20%20if%20%28range%20%26%26%20Number.isFinite%28range.start%29%20%26%26%20Number.isFinite%28range.end%29%20%26%26%20range.end%20%3E%20range.start%29%20%7B%0A%20%20%20%20%20%20%20%20return%20range%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%20catch%20%28e%29%20%7B%7D%0A%20%20%7D%0A%0A%20%20try%20%7B%0A%20%20%20%20const%20ranges%20%3D%20video.seekable%3B%0A%20%20%20%20if%20%28ranges%20%26%26%20ranges.length%29%20%7B%0A%20%20%20%20%20%20const%20last%20%3D%20ranges.length%20-%201%3B%0A%20%20%20%20%20%20return%20%7B%20start%3A%20ranges.start%28last%29%2C%20end%3A%20ranges.end%28last%29%20%7D%3B%0A%20%20%20%20%7D%0A%20%20%7D%20catch%20%28e%29%20%7B%7D%0A%0A%20%20if%20%28Number.isFinite%28video.duration%29%20%26%26%20video.duration%20%3E%200%29%20%7B%0A%20%20%20%20return%20%7B%20start%3A%200%2C%20end%3A%20video.duration%20%7D%3B%0A%20%20%7D%0A%20%20return%20null%3B%0A%7D%0A%0Afunction%20restoreSavedPosition%28%29%20%7B%0A%20%20if%20%28resumePosition%20%3D%3D%3D%20null%29%20return%3B%0A%0A%20%20const%20target%20%3D%20resumePosition%3B%0A%20%20const%20range%20%3D%20getSeekRange%28%29%3B%0A%20%20if%20%28%21range%29%20return%3B%0A%0A%20%20if%20%28target%20%3C%20range.start%20-%200.5%29%20%7B%0A%20%20%20%20resumePosition%20%3D%20null%3B%0A%20%20%20%20showStatus%28%22Paused%20point%20is%20no%20longer%20available%20in%20this%20live%20stream%22%29%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20const%20safeEnd%20%3D%20Math.max%28range.start%2C%20range.end%20-%200.15%29%3B%0A%20%20const%20safeTarget%20%3D%20Math.min%28Math.max%28target%2C%20range.start%29%2C%20safeEnd%29%3B%0A%0A%20%20try%20%7B%0A%20%20%20%20if%20%28Math.abs%28video.currentTime%20-%20safeTarget%29%20%3E%200.35%29%20%7B%0A%20%20%20%20%20%20video.currentTime%20%3D%20safeTarget%3B%0A%20%20%20%20%7D%0A%20%20%20%20resumePosition%20%3D%20null%3B%0A%20%20%20%20lastPosition%20%3D%20safeTarget%3B%0A%20%20%7D%20catch%20%28e%29%20%7B%0A%20%20%20%20//%20Keep%20resumePosition%3B%20another%20media%20event%20will%20retry%20the%20seek.%0A%20%20%7D%0A%7D%0A%0Avideo.addEventListener%28%22play%22%2C%20%28%29%20%3D%3E%20%7B%0A%20%20restoreSavedPosition%28%29%3B%0A%20%20if%20%28resumePosition%20%21%3D%3D%20null%29%20requestAnimationFrame%28restoreSavedPosition%29%3B%0A%7D%29%3B%0A%0Avideo.addEventListener%28%22loadedmetadata%22%2C%20restoreSavedPosition%29%3B%0Avideo.addEventListener%28%22canplay%22%2C%20restoreSavedPosition%29%3B%0Avideo.addEventListener%28%22progress%22%2C%20restoreSavedPosition%29%3B%0Avideo.addEventListener%28%22playing%22%2C%20%28%29%20%3D%3E%20showStatus%28%22%22%29%29%3B%0A%0AstatusEl.addEventListener%28%22click%22%2C%20async%20%28%29%20%3D%3E%20%7B%0A%20%20try%20%7B%0A%20%20%20%20if%20%28video.muted%29%20%7B%0A%20%20%20%20%20%20video.muted%20%3D%20false%3B%0A%20%20%20%20%20%20video.volume%20%3D%201%3B%0A%20%20%20%20%7D%0A%20%20%20%20if%20%28video.paused%29%20await%20video.play%28%29%3B%0A%20%20%20%20showStatus%28%22%22%29%3B%0A%20%20%7D%20catch%20%28e%29%20%7B%0A%20%20%20%20showStatus%28%22Tap%20to%20play%22%2C%20true%29%3B%0A%20%20%7D%0A%7D%29%3B%0A%0Aasync%20function%20startWithAudioFallback%28%29%20%7B%0A%20%20try%20%7B%0A%20%20%20%20video.muted%20%3D%20false%3B%0A%20%20%20%20video.volume%20%3D%201%3B%0A%20%20%20%20await%20video.play%28%29%3B%0A%20%20%20%20showStatus%28%22%22%29%3B%0A%20%20%7D%20catch%20%28e%29%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20video.muted%20%3D%20true%3B%0A%20%20%20%20%20%20await%20video.play%28%29%3B%0A%20%20%20%20%20%20showStatus%28%22Tap%20to%20unmute%22%2C%20true%29%3B%0A%20%20%20%20%7D%20catch%20%28e2%29%20%7B%0A%20%20%20%20%20%20showStatus%28%22Tap%20to%20play%22%2C%20true%29%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D%0A%0Aasync%20function%20runNativeFallback%28url%29%20%7B%0A%20%20if%20%28fallbackDone%29%20return%3B%0A%20%20fallbackDone%20%3D%20true%3B%0A%20%20usingNative%20%3D%20true%3B%0A%0A%20%20const%20saved%20%3D%20positionForReload%28%29%3B%0A%20%20if%20%28saved%20%21%3D%3D%20null%29%20resumePosition%20%3D%20saved%3B%0A%0A%20%20if%20%28player%29%20%7B%0A%20%20%20%20try%20%7B%20await%20player.unload%28%29%3B%20%7D%20catch%20%28e%29%20%7B%7D%0A%20%20%7D%0A%0A%20%20video.src%20%3D%20url%3B%0A%20%20video.load%28%29%3B%0A%20%20await%20startWithAudioFallback%28%29%3B%0A%7D%0A%0Avideo.addEventListener%28%22error%22%2C%20%28%29%20%3D%3E%20%7B%0A%20%20if%20%28%21usingNative%20%7C%7C%20%21fallbackDone%29%20return%3B%0A%20%20if%20%28%21nativeRetryUsed%29%20%7B%0A%20%20%20%20nativeRetryUsed%20%3D%20true%3B%0A%20%20%20%20const%20saved%20%3D%20positionForReload%28%29%3B%0A%20%20%20%20if%20%28saved%20%21%3D%3D%20null%29%20resumePosition%20%3D%20saved%3B%0A%20%20%20%20showStatus%28%22Reconnecting...%22%29%3B%0A%20%20%20%20setTimeout%28async%20%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20video.src%20%3D%20STREAM_URL%3B%0A%20%20%20%20%20%20video.load%28%29%3B%0A%20%20%20%20%20%20await%20startWithAudioFallback%28%29%3B%0A%20%20%20%20%7D%2C%201200%29%3B%0A%20%20%7D%20else%20%7B%0A%20%20%20%20showStatus%28%22Stream%20offline%22%29%3B%0A%20%20%7D%0A%7D%29%3B%0A%0Aasync%20function%20reconnectShaka%28%29%20%7B%0A%20%20if%20%28reconnecting%20%7C%7C%20fallbackDone%29%20return%3B%0A%20%20if%20%28reconnectAttempts%20%3E%3D%201%29%20%7B%0A%20%20%20%20await%20runNativeFallback%28STREAM_URL%29%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20reconnecting%20%3D%20true%3B%0A%20%20reconnectAttempts++%3B%0A%20%20showStatus%28%22Reconnecting...%22%29%3B%0A%0A%20%20const%20saved%20%3D%20positionForReload%28%29%3B%0A%20%20if%20%28saved%20%21%3D%3D%20null%29%20resumePosition%20%3D%20saved%3B%0A%0A%20%20try%20%7B%0A%20%20%20%20await%20player.load%28STREAM_URL%2C%20saved%29%3B%0A%20%20%20%20await%20startWithAudioFallback%28%29%3B%0A%20%20%7D%20catch%20%28e%29%20%7B%0A%20%20%20%20await%20runNativeFallback%28STREAM_URL%29%3B%0A%20%20%7D%20finally%20%7B%0A%20%20%20%20reconnecting%20%3D%20false%3B%0A%20%20%7D%0A%7D%0A%0Aasync%20function%20initPlayer%28%29%20%7B%0A%20%20if%20%28initStarted%29%20return%3B%0A%20%20if%20%28%21STREAM_URL%20%7C%7C%20STREAM_URL%20%3D%3D%3D%20%22PASTE_YOUR_STREAM_LINK_HERE%22%29%20%7B%0A%20%20%20%20showStatus%28%22Add%20your%20stream%20link%20in%20STREAM_URL%22%29%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20if%20%28%21window.shaka%20%7C%7C%20%21shaka.Player%29%20%7B%0A%20%20%20%20await%20runNativeFallback%28STREAM_URL%29%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20shaka.polyfill.installAll%28%29%3B%0A%0A%20%20if%20%28%21shaka.Player.isBrowserSupported%28%29%29%20%7B%0A%20%20%20%20await%20runNativeFallback%28STREAM_URL%29%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20if%20%28%21video.ui%29%20%7B%0A%20%20%20%20setTimeout%28initPlayer%2C%2060%29%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20initStarted%20%3D%20true%3B%0A%20%20const%20ui%20%3D%20video.ui%3B%0A%20%20const%20controls%20%3D%20ui.getControls%28%29%3B%0A%20%20player%20%3D%20controls.getPlayer%28%29%3B%0A%0A%20%20ui.configure%28%7B%0A%20%20%20%20addSeekBar%3A%20true%2C%0A%20%20%20%20controlPanelElements%3A%20%5B%22play_pause%22%2C%20%22mute%22%2C%20%22volume%22%2C%20%22spacer%22%2C%20%22quality%22%2C%20%22fullscreen%22%5D%2C%0A%20%20%20%20overflowMenuButtons%3A%20%5B%22quality%22%2C%20%22playback_rate%22%5D%0A%20%20%7D%29%3B%0A%0A%20%20player.configure%28%7B%0A%20%20%20%20streaming%3A%20%7B%0A%20%20%20%20%20%20bufferingGoal%3A%2025%2C%0A%20%20%20%20%20%20rebufferingGoal%3A%202%2C%0A%20%20%20%20%20%20bufferBehind%3A%2045%2C%0A%20%20%20%20%20%20retryParameters%3A%20%7B%0A%20%20%20%20%20%20%20%20maxAttempts%3A%204%2C%0A%20%20%20%20%20%20%20%20baseDelay%3A%20800%2C%0A%20%20%20%20%20%20%20%20backoffFactor%3A%201.5%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%2C%0A%20%20%20%20abr%3A%20%7B%0A%20%20%20%20%20%20enabled%3A%20true%2C%0A%20%20%20%20%20%20switchInterval%3A%205%2C%0A%20%20%20%20%20%20bandwidthDowngradeTarget%3A%200.85%2C%0A%20%20%20%20%20%20bandwidthUpgradeTarget%3A%200.75%2C%0A%20%20%20%20%20%20droppedFrames%3A%20true%0A%20%20%20%20%7D%0A%20%20%7D%29%3B%0A%0A%20%20player.addEventListener%28%22error%22%2C%20reconnectShaka%29%3B%0A%0A%20%20try%20%7B%0A%20%20%20%20await%20player.load%28STREAM_URL%29%3B%0A%20%20%20%20await%20startWithAudioFallback%28%29%3B%0A%20%20%7D%20catch%20%28e%29%20%7B%0A%20%20%20%20await%20runNativeFallback%28STREAM_URL%29%3B%0A%20%20%7D%0A%7D%0A%0Adocument.addEventListener%28%22shaka-ui-loaded%22%2C%20initPlayer%2C%20%7B%20once%3A%20true%20%7D%29%3B%0A%0Adocument.addEventListener%28%22shaka-ui-load-failed%22%2C%20%28%29%20%3D%3E%20%7B%0A%20%20if%20%28STREAM_URL%20%26%26%20STREAM_URL%20%21%3D%3D%20%22PASTE_YOUR_STREAM_LINK_HERE%22%29%20%7B%0A%20%20%20%20runNativeFallback%28STREAM_URL%29%3B%0A%20%20%7D%0A%7D%2C%20%7B%20once%3A%20true%20%7D%29%3B%0A%0Aif%20%28%22wakeLock%22%20in%20navigator%29%20%7B%0A%20%20navigator.wakeLock.request%28%22screen%22%29.catch%28%28%29%20%3D%3E%20%7B%7D%29%3B%0A%7D%0A%3C/script%3E%0A%0A%3Cscript%3E%0Aif%20%28confirm%28%22Join%20Our%20Telegram%20Channel%20@cricmatchstream%22%29%20%3D%3D%20true%29%20%7B%0A%20%20window.open%28%22https%3A//t.me/cricmatchstream%22%2C%20%27_blank%27%29%3B%0A%7D%0A%3C/script%3E%0A%0A%3C/body%3E%0A%3C/html%3E'));
+const STREAM_URL = "https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2611/HIN/master.m3u8?hdnea=exp=1795727200~acl=/*~id=97593208092865494943266882360490~hmac=992f6268dcdbb8b03285e752bf39b0bf40f8effb5645850379d2887d9ed7a6bf";
+
+const video = document.getElementById("video");
+const statusEl = document.getElementById("status");
+
+let player = null;
+let usingNative = false;
+let fallbackDone = false;
+let reconnecting = false;
+let reconnectAttempts = 0;
+let nativeRetryUsed = false;
+let resumePosition = null;
+let lastPosition = 0;
+let initStarted = false;
+
+function showStatus(message, clickable = false) {
+  statusEl.textContent = message;
+  statusEl.style.pointerEvents = clickable ? "auto" : "none";
+}
+
+function currentPosition() {
+  const value = Number(video.currentTime);
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function positionForReload() {
+  if (resumePosition !== null) return resumePosition;
+  if (lastPosition > 0) return lastPosition;
+  const current = currentPosition();
+  return current !== null && current > 0 ? current : null;
+}
+
+video.addEventListener("timeupdate", () => {
+  if (!video.paused) {
+    const value = currentPosition();
+    if (value !== null) lastPosition = value;
+  }
+});
+
+video.addEventListener("pause", () => {
+  if (!video.ended) {
+    const value = currentPosition();
+    if (value !== null && value > 0) {
+      resumePosition = value;
+      lastPosition = value;
+    }
+  }
+});
+
+video.addEventListener("seeked", () => {
+  const value = currentPosition();
+  if (value !== null) {
+    lastPosition = value;
+    if (video.paused) resumePosition = value;
+  }
+});
+
+function getSeekRange() {
+  if (!usingNative && player) {
+    try {
+      const range = player.seekRange();
+      if (range && Number.isFinite(range.start) && Number.isFinite(range.end) && range.end > range.start) {
+        return range;
+      }
+    } catch (e) {}
+  }
+
+  try {
+    const ranges = video.seekable;
+    if (ranges && ranges.length) {
+      const last = ranges.length - 1;
+      return { start: ranges.start(last), end: ranges.end(last) };
+    }
+  } catch (e) {}
+
+  if (Number.isFinite(video.duration) && video.duration > 0) {
+    return { start: 0, end: video.duration };
+  }
+  return null;
+}
+
+function restoreSavedPosition() {
+  if (resumePosition === null) return;
+
+  const target = resumePosition;
+  const range = getSeekRange();
+  if (!range) return;
+
+  if (target < range.start - 0.5) {
+    resumePosition = null;
+    showStatus("Paused point is no longer available in this live stream");
+    return;
+  }
+
+  const safeEnd = Math.max(range.start, range.end - 0.15);
+  const safeTarget = Math.min(Math.max(target, range.start), safeEnd);
+
+  try {
+    if (Math.abs(video.currentTime - safeTarget) > 0.35) {
+      video.currentTime = safeTarget;
+    }
+    resumePosition = null;
+    lastPosition = safeTarget;
+  } catch (e) {
+    // Keep resumePosition; another media event will retry the seek.
+  }
+}
+
+video.addEventListener("play", () => {
+  restoreSavedPosition();
+  if (resumePosition !== null) requestAnimationFrame(restoreSavedPosition);
+});
+
+video.addEventListener("loadedmetadata", restoreSavedPosition);
+video.addEventListener("canplay", restoreSavedPosition);
+video.addEventListener("progress", restoreSavedPosition);
+video.addEventListener("playing", () => showStatus(""));
+
+statusEl.addEventListener("click", async () => {
+  try {
+    if (video.muted) {
+      video.muted = false;
+      video.volume = 1;
+    }
+    if (video.paused) await video.play();
+    showStatus("");
+  } catch (e) {
+    showStatus("Tap to play", true);
+  }
+});
+
+async function startWithAudioFallback() {
+  try {
+    video.muted = false;
+    video.volume = 1;
+    await video.play();
+    showStatus("");
+  } catch (e) {
+    try {
+      video.muted = true;
+      await video.play();
+      showStatus("Tap to unmute", true);
+    } catch (e2) {
+      showStatus("Tap to play", true);
+    }
+  }
+}
+
+async function runNativeFallback(url) {
+  if (fallbackDone) return;
+  fallbackDone = true;
+  usingNative = true;
+
+  const saved = positionForReload();
+  if (saved !== null) resumePosition = saved;
+
+  if (player) {
+    try { await player.unload(); } catch (e) {}
+  }
+
+  video.src = url;
+  video.load();
+  await startWithAudioFallback();
+}
+
+video.addEventListener("error", () => {
+  if (!usingNative || !fallbackDone) return;
+  if (!nativeRetryUsed) {
+    nativeRetryUsed = true;
+    const saved = positionForReload();
+    if (saved !== null) resumePosition = saved;
+    showStatus("Reconnecting...");
+    setTimeout(async () => {
+      video.src = STREAM_URL;
+      video.load();
+      await startWithAudioFallback();
+    }, 1200);
+  } else {
+    showStatus("Stream offline");
+  }
+});
+
+async function reconnectShaka() {
+  if (reconnecting || fallbackDone) return;
+  if (reconnectAttempts >= 1) {
+    await runNativeFallback(STREAM_URL);
+    return;
+  }
+
+  reconnecting = true;
+  reconnectAttempts++;
+  showStatus("Reconnecting...");
+
+  const saved = positionForReload();
+  if (saved !== null) resumePosition = saved;
+
+  try {
+    await player.load(STREAM_URL, saved);
+    await startWithAudioFallback();
+  } catch (e) {
+    await runNativeFallback(STREAM_URL);
+  } finally {
+    reconnecting = false;
+  }
+}
+
+async function initPlayer() {
+  if (initStarted) return;
+  if (!STREAM_URL || STREAM_URL === "PASTE_YOUR_STREAM_LINK_HERE") {
+    showStatus("Add your stream link in STREAM_URL");
+    return;
+  }
+
+  if (!window.shaka || !shaka.Player) {
+    await runNativeFallback(STREAM_URL);
+    return;
+  }
+
+  shaka.polyfill.installAll();
+
+  if (!shaka.Player.isBrowserSupported()) {
+    await runNativeFallback(STREAM_URL);
+    return;
+  }
+
+  if (!video.ui) {
+    setTimeout(initPlayer, 60);
+    return;
+  }
+
+  initStarted = true;
+  const ui = video.ui;
+  const controls = ui.getControls();
+  player = controls.getPlayer();
+
+  ui.configure({
+    addSeekBar: true,
+    controlPanelElements: ["play_pause", "mute", "volume", "spacer", "quality", "fullscreen"],
+    overflowMenuButtons: ["quality", "playback_rate"]
+  });
+
+  player.configure({
+    streaming: {
+      bufferingGoal: 25,
+      rebufferingGoal: 2,
+      bufferBehind: 45,
+      retryParameters: {
+        maxAttempts: 4,
+        baseDelay: 800,
+        backoffFactor: 1.5
+      }
+    },
+    abr: {
+      enabled: true,
+      switchInterval: 5,
+      bandwidthDowngradeTarget: 0.85,
+      bandwidthUpgradeTarget: 0.75,
+      droppedFrames: true
+    }
+  });
+
+  player.addEventListener("error", reconnectShaka);
+
+  try {
+    await player.load(STREAM_URL);
+    await startWithAudioFallback();
+  } catch (e) {
+    await runNativeFallback(STREAM_URL);
+  }
+}
+
+document.addEventListener("shaka-ui-loaded", initPlayer, { once: true });
+
+document.addEventListener("shaka-ui-load-failed", () => {
+  if (STREAM_URL && STREAM_URL !== "PASTE_YOUR_STREAM_LINK_HERE") {
+    runNativeFallback(STREAM_URL);
+  }
+}, { once: true });
+
+if ("wakeLock" in navigator) {
+  navigator.wakeLock.request("screen").catch(() => {});
+}
 </script>
+
+<script>
+if (confirm("Join Our Telegram Channel @cricmatchstream") == true) {
+  window.open("https://t.me/cricmatchstream", '_blank');
+}
+</script>
+
+</body>
+</html>
